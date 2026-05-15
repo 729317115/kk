@@ -1,0 +1,84 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-response: true
+
+spring:
+  application:
+    name: travel-planner
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/travel_planner?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.travel: INFO
+
+travel:
+  provider:
+    flight: mock
+    hotel: mock
+    activity: mock
+    real:
+      flight:
+        url: ${TRAVEL_FLIGHT_PROVIDER_URL:}
+        method: ${TRAVEL_FLIGHT_PROVIDER_METHOD:POST}
+        api-key: ${TRAVEL_FLIGHT_PROVIDER_API_KEY:}
+        api-key-header: ${TRAVEL_FLIGHT_PROVIDER_API_KEY_HEADER:Authorization}
+        api-key-prefix: ${TRAVEL_FLIGHT_PROVIDER_API_KEY_PREFIX:Bearer }
+        results-path: ${TRAVEL_FLIGHT_PROVIDER_RESULTS_PATH:}
+        timeout-seconds: ${TRAVEL_FLIGHT_PROVIDER_TIMEOUT_SECONDS:20}
+        headers: {}
+      hotel:
+        url: ${TRAVEL_HOTEL_PROVIDER_URL:}
+        method: ${TRAVEL_HOTEL_PROVIDER_METHOD:POST}
+        api-key: ${TRAVEL_HOTEL_PROVIDER_API_KEY:}
+        api-key-header: ${TRAVEL_HOTEL_PROVIDER_API_KEY_HEADER:Authorization}
+        api-key-prefix: ${TRAVEL_HOTEL_PROVIDER_API_KEY_PREFIX:Bearer }
+        results-path: ${TRAVEL_HOTEL_PROVIDER_RESULTS_PATH:}
+        timeout-seconds: ${TRAVEL_HOTEL_PROVIDER_TIMEOUT_SECONDS:20}
+        headers: {}
+      activity:
+        url: ${TRAVEL_ACTIVITY_PROVIDER_URL:}
+        method: ${TRAVEL_ACTIVITY_PROVIDER_METHOD:POST}
+        api-key: ${TRAVEL_ACTIVITY_PROVIDER_API_KEY:}
+        api-key-header: ${TRAVEL_ACTIVITY_PROVIDER_API_KEY_HEADER:Authorization}
+        api-key-prefix: ${TRAVEL_ACTIVITY_PROVIDER_API_KEY_PREFIX:Bearer }
+        results-path: ${TRAVEL_ACTIVITY_PROVIDER_RESULTS_PATH:}
+        timeout-seconds: ${TRAVEL_ACTIVITY_PROVIDER_TIMEOUT_SECONDS:20}
+        headers: {}
+  persistence:
+    redis:
+      enabled: ${TRAVEL_REDIS_ENABLED:true}
+    mysql:
+      enabled: ${TRAVEL_MYSQL_ENABLED:true}
+  ai:
+    enabled: ${TRAVEL_AI_ENABLED:true}
+    # DeepSeek 使用 OpenAI 兼容接口；优先读取通用 TRAVEL_AI_API_KEY，也兼容官方示例里的 DEEPSEEK_API_KEY。
+    api-key: ${TRAVEL_AI_API_KEY:${DEEPSEEK_API_KEY:}}
+    base-url: ${TRAVEL_AI_BASE_URL:https://api.deepseek.com}
+    model-name: ${TRAVEL_AI_MODEL_NAME:deepseek-v4-flash}
+    temperature: ${TRAVEL_AI_TEMPERATURE:0.2}

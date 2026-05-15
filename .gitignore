@@ -1,0 +1,34 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Frontend
+node_modules/
+dist/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# IDE / local tooling
+.idea/
+.vscode/
+*.iml
+.omx/
+.gitrepo/
+.gitrepo2/
+.gitindex
+gitrepo3/
+gitindex3
+gitmanual/
+
+# OS
+.DS_Store
+Thumbs.db
